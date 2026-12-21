@@ -1,7 +1,10 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-export default defineConfig({
+// IMPORTANT: must match your GitHub repo name EXACTLY (case-sensitive)
+const REPO_NAME = 'PipeWhisper'
+
+export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: process.env.GITHUB_PAGES === "true" ? "PipeWhisper/" : "/",
-});
+  base: command === 'build' ? `/${REPO_NAME}/` : '/',
+}))
